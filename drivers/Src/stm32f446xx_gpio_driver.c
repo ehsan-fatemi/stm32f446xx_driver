@@ -7,6 +7,23 @@
 
 #include "stm32f446xx_gpio_driver.h"
 
+/*
+ * Enabling/Disabling Peripheral Clock
+ */
+/****************************************
+ * @fn			- RCC_peripheral_EnDis
+ *
+ * @brif		- This function enables or disables the peripheral clock for the given GPIO port
+ *
+ * @param[in]	- The base address of the GPIO peripheral
+ * @param[in]	- Enable or disable macro
+ * @param[in]	-
+ *
+ * @return		- None
+ *
+ * @note		- None
+ *
+ */
 void RCC_peripheral_EnDis(GPIO_REG_t * pGPIO, uint8_t EnDis)
 {
 	if(EnDis == Enable)
@@ -49,7 +66,27 @@ void RCC_peripheral_EnDis(GPIO_REG_t * pGPIO, uint8_t EnDis)
 	}
 }
 
-void GPIO_init(GPIO_HANLDLE_t *gpio_handler , uint8_t pin_number)
+/*
+ * GPIO init/de-init
+ */
+/*
+ * Initialise the GPIO Pin
+ */
+/****************************************
+ * @fn			- GPIO_Init
+ *
+ * @brif		- This function initialises the GPIO Pin
+ *
+ * @param[in]	- The base address of the GPIO peripheral
+ * @param[in]	-
+ * @param[in]	-
+ *
+ * @return		- None
+ *
+ * @note		- None
+ *
+ */
+void GPIO_Init(GPIO_HANLDLE_t *gpio_handler , uint8_t pin_number)
 {
 	uint32_t mask = 0;
 
@@ -88,7 +125,24 @@ void GPIO_init(GPIO_HANLDLE_t *gpio_handler , uint8_t pin_number)
 
 }
 
-void GPIO_Deinit(GPIO_HANLDLE_t *gpio_handler)
+/*
+ * De-init the GPIO Port, (Reset the GPIO Port Clock)
+ */
+/****************************************
+ * @fn			- GPIO_DeInit
+ *
+ * @brif		- This function Reset the GPIO Port Clock
+ *
+ * @param[in]	- The base address of the GPIO peripheral
+ * @param[in]	-
+ * @param[in]	-
+ *
+ * @return		- None
+ *
+ * @note		- None
+ *
+ */
+void GPIO_DeInit(GPIO_HANLDLE_t *gpio_handler)
 {
 	if(gpio_handler->pGPIO == GPIOA)
 	{
@@ -107,18 +161,135 @@ void GPIO_Deinit(GPIO_HANLDLE_t *gpio_handler)
 		RCC_GPIOD_RST();
 	}
 }
-void GPIO_WriteToOutputPin(GPIO_HANLDLE_t *gpio_handler, uint8_t SetReset)
+
+/*
+ * GPIO Read/Write/Toggle Control
+ */
+
+/*
+ * Set/Reset the Pin Output
+ */
+/****************************************
+ * @fn			- GPIO_WriteToOutputPin
+ *
+ * @brif		- This function Set/Reset the GPIO Pin Output
+ *
+ * @param[in]	- The base address of the GPIO peripheral
+ * @param[in]	- The given Pine
+ * @param[in]	- The Set/Reset value
+ *
+ * @return		- None
+ *
+ * @note		- None
+ *
+ */
+void GPIO_WriteToOutputPin(GPIO_REG_t * pGPIO , uint8_t pin_number , uint8_t SetReset)
 {
-	uint8_t temp = (GPIO_PIN_SET << gpio_handler->PIN_DEF_REG.GPIO_PIN_NUMBER);
+	uint8_t temp = (GPIO_PIN_SET << pin_number);
 
 	if(SetReset == GPIO_PIN_SET)
 
 	{
-		gpio_handler->pGPIO->GPIOx_ODR |= temp;
+		pGPIO->GPIOx_ODR |= temp;
 	}
 	else
 	{
-		gpio_handler->pGPIO->GPIOx_ODR &= ~(temp);
+		pGPIO->GPIOx_ODR &= ~(temp);
 	}
 
 }
+
+/*
+ * Set/Reset the Port Output
+ */
+/****************************************
+ * @fn			- GPIO_WriteToOutputPort
+ *
+ * @brif		- This function Set/Reset the GPIO Port Output
+ *
+ * @param[in]	- The base address of the GPIO peripheral
+ * @param[in]	- The Set/Reset value
+ * @param[in]	-
+ *
+ * @return		- None
+ *
+ * @note		- None
+ *
+ */
+void GPIO_WriteToOutputPort(GPIO_REG_t *gpio_hendler, uint16_t SetReset)
+{
+	gpio_hendler->GPIOx_ODR = SetReset;
+}
+
+
+/*
+ * Toggle the Pin Output
+ */
+/****************************************
+ * @fn			- GPIO_ToggleOutput
+ *
+ * @brif		- This function Toggles the GPIO Pin Output
+ *
+ * @param[in]	- The base address of the GPIO peripheral
+ * @param[in]	- The Pin number
+ * @param[in]	-
+ *
+ * @return		- None
+ *
+ * @note		- None
+ *
+ */
+void GPIO_ToggleOutput(GPIO_REG_t * pGPIO , uint8_t pin_number)
+{
+	pGPIO->GPIOx_ODR ^= (1 << pin_number);
+
+}
+
+/*
+ * Read From Pin
+ */
+/****************************************
+ * @fn			- GPIO_ReadFromInputPin
+ *
+ * @brif		- This function reads the state of the given GPIO pin
+ *
+ * @param[in]	- The base address of the GPIO peripheral
+ * @param[in]	- Number of the pin
+ * @param[in]	-
+ *
+ * @return		- 0 or 1
+ *
+ * @note		- None
+ *
+ */
+uint8_t GPIO_ReadFromInputPin(GPIO_REG_t * pGPIO, uint8_t pin_number)
+{
+	uint8_t read_value = pGPIO->GPIOx_IDR << pin_number;
+	return read_value;
+}
+
+/*
+* Read From Port
+*/
+/****************************************
+* @fn			- GPIO_ReadFromInputPort
+*
+* @brif			- This function reads the state of the given GPIO Port
+*
+* @param[in]	- The base address of the GPIO peripheral
+* @param[in]	-
+* @param[in]	-
+*
+* @return		- 16 status of 0 or 1
+*
+* @note			- None
+*
+*/
+uint16_t GPIO_ReadFromInputPort(GPIO_REG_t * pGPIO)
+{
+	uint16_t read_value = pGPIO->GPIOx_IDR;
+	return read_value;
+}
+void GPIO_IRQConfig();
+void GPIO_IRQHandling();
+

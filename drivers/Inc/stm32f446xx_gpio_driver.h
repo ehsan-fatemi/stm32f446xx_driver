@@ -166,9 +166,36 @@ typedef struct
 #define RCC_GPIOC_RST() 					(RCC_BASE_REG->RCC_AHB1RSTR |= (1 << 2))
 #define RCC_GPIOD_RST()      				(RCC_BASE_REG->RCC_AHB1RSTR |= (1 << 3))
 
-void GPIO_init(GPIO_HANLDLE_t *gpio_handler , uint8_t pin_number);
-void GPIO_Deinit(GPIO_HANLDLE_t *gpio_handler);
+/**************************************
+ * 		APIs supported by this driver
+ **************************************
+*/
+
+/*
+ * Enabling/Disabling Peripheral Clock
+ */
 void RCC_peripheral_EnDis(GPIO_REG_t * pGPIO , uint8_t EnDis);
-void GPIO_WriteToOutputPin(GPIO_HANLDLE_t *gpio_handler, uint8_t SetReset);
+
+/*
+ * GPIO init/de-init
+ */
+void GPIO_Init(GPIO_HANLDLE_t *gpio_handler , uint8_t pin_number);
+void GPIO_DeInit(GPIO_HANLDLE_t *gpio_handler);
+
+/*
+ * GPIO Read/Write/Toggle Control
+ */
+void GPIO_WriteToOutputPin(GPIO_REG_t * pGPIO , uint8_t pin_number , uint8_t SetReset);
+void GPIO_WriteToOutputPort(GPIO_REG_t * pGPIO , uint16_t SetReset);
+void GPIO_ToggleOutput(GPIO_REG_t * pGPIO , uint8_t pin_number);
+
+uint8_t GPIO_ReadFromInputPin(GPIO_REG_t * pGPIO , uint8_t pin_number);
+uint16_t GPIO_ReadFromInputPort(GPIO_REG_t * pGPIO);
+
+/*
+ * GPIO Interupt Control; IRQ config and ISR handling
+ */
+void GPIO_IRQConfig();
+void GPIO_IRQHandling();
 
 #endif /* INC_STM32F446XX_GPIO_DRIVER_H_ */
