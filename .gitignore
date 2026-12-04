@@ -4,18 +4,6 @@
 
 # =========================
 
-# Eclipse project metadata (keep project structure if you want)
-
-.project
-.cproject
-
-# Eclipse settings
-
-.settings/
-
-# CubeIDE user preferences
-
-*.prefs
 
 # =========================
 
