@@ -122,10 +122,17 @@ typedef struct
 #define GPIO_PIN_6			6
 #define GPIO_PIN_7			7
 #define GPIO_PIN_8			8
+#define GPIO_PIN_9			9
+#define GPIO_PIN_10			10
+#define GPIO_PIN_11			11
+#define GPIO_PIN_12			12
+#define GPIO_PIN_13			13
+#define GPIO_PIN_14			14
+#define GPIO_PIN_15			15
 
 
 // GPIO Mode types
-#define GPIOx_MODER_INPUT			1 // 00: Input (reset state)
+#define GPIOx_MODER_INPUT			0 // 00: Input (reset state)
 #define GPIOx_MODER_OUTPUT			1 // 01: General purpose output mode
 #define GPIOx_MODER_ALTFUNC			2 // 10: Alternate function mode
 #define GPIOx_MODER_ANALOG			3 // 11: Analog mode
@@ -140,6 +147,12 @@ typedef struct
 #define GPIOx_OSPEEDR_MED			1 // 01: Medium speed
 #define GPIOx_OSPEEDR_HIGH			2 // 10: Fast speed
 #define GPIOx_OSPEEDR_V_HIGH		3 // 11: High speed
+
+// GPIO pull-up/pull-down
+#define GPIOx_PUPDR_NO_PUPD			0 // 00: No pull-up, pull-down
+#define GPIOx_PUPDR_PU				1 // 01: Pull-up
+#define GPIOx_PUPDR_PD				2 // 10: Pull-down
+
 
 // GPIO Alternative Function
 #define GPIOx_AFR_AF0					0 //0000: AF0

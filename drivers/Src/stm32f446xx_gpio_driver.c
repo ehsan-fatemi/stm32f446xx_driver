@@ -264,7 +264,9 @@ void GPIO_ToggleOutput(GPIO_REG_t * pGPIO , uint8_t pin_number)
  */
 uint8_t GPIO_ReadFromInputPin(GPIO_REG_t * pGPIO, uint8_t pin_number)
 {
-	uint8_t read_value = pGPIO->GPIOx_IDR << pin_number;
+//	uint16_t mask = (1 << pin_number);
+//	uint8_t read_value = (pGPIO->GPIOx_IDR & mask) >> pin_number;
+	uint8_t read_value = (uint8_t)((pGPIO->GPIOx_IDR >> pin_number) & 0x01);
 	return read_value;
 }
 

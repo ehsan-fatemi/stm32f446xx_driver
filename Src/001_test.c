@@ -46,6 +46,9 @@ int main()
 		input_pin 	= GPIO_ReadFromInputPin(gpio.pGPIO , gpio.PIN_DEF_REG.GPIO_PIN_NUMBER);
 		// To check the @GPIO_ReadFromInputPort
 		input_port 	= GPIO_ReadFromInputPort(gpio.pGPIO);
+
+		// To test if button toggles the led
+
 	}
 }
 
