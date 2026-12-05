@@ -293,5 +293,5 @@ uint16_t GPIO_ReadFromInputPort(GPIO_REG_t * pGPIO)
 	return read_value;
 }
 void GPIO_IRQConfig();
-void GPIO_IRQHandling();
+//void GPIO_IRQHandling();
 

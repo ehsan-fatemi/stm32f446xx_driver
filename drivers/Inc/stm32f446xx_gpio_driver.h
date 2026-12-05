@@ -98,6 +98,7 @@ typedef struct
 // Peripheral Clock Register Base Address
 #define RCC_BASE_REG		((RCC_REG_t*)(0x40023800U))
 
+
 // To Enable the Clock Peripherals
 #define	RCC_GPIOA_ENABLE()			(RCC_BASE_REG->RCC_AHB1ENR |= (1 << 0))
 #define RCC_GPIOA_DISABLE()			(RCC_BASE_REG->RCC_AHB1ENR &= ~(1 << 0))
