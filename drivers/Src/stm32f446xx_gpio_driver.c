@@ -98,6 +98,37 @@ void GPIO_Init(GPIO_HANLDLE_t *gpio_handler , uint8_t pin_number)
 		mask = 0;
 	}
 
+	else		// interrupt mode
+	{
+
+
+		SYSCFGE_ClOCK_ENABLE;
+
+			uint8_t arr = pin_number / 4;
+			uint8_t row = (pin_number % 4) * 4;
+
+			SYSCFGE->SYSCFG_EXTICR[arr] = (EXTI_PORT(gpio_handler->pGPIO) << row);
+
+			EXTI->EXTI_IMR |= (1 << pin_number);
+
+			if(gpio_handler->PIN_DEF_REG.GPIO_MODE == GPIOx_MODER_IT_RT)
+			{
+				EXTI->EXTI_RTSR |= EXTI_RTSR_EN << pin_number;
+				EXTI->EXTI_FTSR &= (EXTI_FTSR_DIS << pin_number);
+			}
+			else if(gpio_handler->PIN_DEF_REG.GPIO_MODE == GPIOx_MODER_IT_FT)
+			{
+				EXTI->EXTI_FTSR |= EXTI_FTSR_EN << pin_number;
+				EXTI->EXTI_RTSR &= (EXTI_RTSR_DIS << pin_number);
+			}
+			else if(gpio_handler->PIN_DEF_REG.GPIO_MODE == GPIOx_MODER_IT_RFT)
+			{
+				EXTI->EXTI_FTSR |= EXTI_FTSR_EN << pin_number;
+				EXTI->EXTI_RTSR |= EXTI_RTSR_EN << pin_number;
+			}
+
+	}
+
 	mask = gpio_handler->PIN_DEF_REG.GPIO_OTYPE << gpio_handler->PIN_DEF_REG.GPIO_PIN_NUMBER;
 	gpio_handler->pGPIO->GPIOx_OTYPER &= ~(1 << gpio_handler->PIN_DEF_REG.GPIO_PIN_NUMBER);
 	gpio_handler->pGPIO->GPIOx_OTYPER |= mask;
@@ -292,6 +323,6 @@ uint16_t GPIO_ReadFromInputPort(GPIO_REG_t * pGPIO)
 	uint16_t read_value = pGPIO->GPIOx_IDR;
 	return read_value;
 }
-void GPIO_IRQConfig();
-//void GPIO_IRQHandling();
+
+
 

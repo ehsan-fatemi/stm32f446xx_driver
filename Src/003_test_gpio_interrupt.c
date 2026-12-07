@@ -7,6 +7,9 @@
 
 
 #include "stm32f446xx_gpio_driver.h"
+#include "../drivers/Inc/stm32f446xx_interrupt.h"
+
+#include <string.h>
 
 void software_delay()
 {
@@ -15,31 +18,37 @@ void software_delay()
 int main()
 {
 	// Initialisation
-	GPIO_HANLDLE_t gpio;
+	GPIO_HANLDLE_t GPIOLed, GPIOBtn;
+
+	memset(&GPIOLed , 0 , sizeof(GPIOLed));
+	memset(&GPIOBtn , 0 , sizeof(GPIOBtn));
 
 	// Initialising the LED
-	gpio.pGPIO 						 = GPIOA;
-	gpio.PIN_DEF_REG.GPIO_PIN_NUMBER = GPIO_PIN_5;
-	gpio.PIN_DEF_REG.GPIO_MODE       = GPIOx_MODER_OUTPUT;
-	gpio.PIN_DEF_REG.GPIO_SPEED      = GPIOx_OSPEEDR_HIGH;
-	gpio.PIN_DEF_REG.GPIO_OTYPE		 = GPIOx_OTYPER_PP;
-	// To check the @RCC_peripheral_EnDis
-	RCC_peripheral_EnDis(gpio.pGPIO ,Enable);
-	// To check the @GPIO_Init
-	GPIO_Init(&gpio , gpio.PIN_DEF_REG.GPIO_PIN_NUMBER);
+	GPIOLed.pGPIO 						 = GPIOA;
+	GPIOLed.PIN_DEF_REG.GPIO_PIN_NUMBER = GPIO_PIN_5;
+	GPIOLed.PIN_DEF_REG.GPIO_MODE       = GPIOx_MODER_OUTPUT;
+	GPIOLed.PIN_DEF_REG.GPIO_SPEED      = GPIOx_OSPEEDR_HIGH;
+	GPIOLed.PIN_DEF_REG.GPIO_OTYPE		 = GPIOx_OTYPER_PP;
+
+	RCC_peripheral_EnDis(GPIOLed.pGPIO ,Enable);
+
+	GPIO_Init(&GPIOLed , GPIOLed.PIN_DEF_REG.GPIO_PIN_NUMBER);
 
 
 	// Initialising the Button
-	gpio.pGPIO 						 = GPIOC;
-	gpio.PIN_DEF_REG.GPIO_PIN_NUMBER = GPIO_PIN_13;
-	gpio.PIN_DEF_REG.GPIO_MODE       = GPIOx_MODER_INPUT;
-	gpio.PIN_DEF_REG.GPIO_SPEED      = GPIOx_OSPEEDR_HIGH;
-//	gpio.PIN_DEF_REG.GPIO_PUPD       = GPIOx_PUPDR_PU;
-	gpio.PIN_DEF_REG.GPIO_PUPD       = GPIOx_PUPDR_PD;
-	// To check the @RCC_peripheral_EnDis
-	RCC_peripheral_EnDis(gpio.pGPIO ,Enable);
-	// To check the @GPIO_Init
-	GPIO_Init(&gpio , gpio.PIN_DEF_REG.GPIO_PIN_NUMBER);
+	GPIOBtn.pGPIO 						 = GPIOC;
+	GPIOBtn.PIN_DEF_REG.GPIO_PIN_NUMBER = GPIO_PIN_13;
+	GPIOBtn.PIN_DEF_REG.GPIO_MODE       = GPIOx_MODER_IT_FT;
+	GPIOBtn.PIN_DEF_REG.GPIO_SPEED      = GPIOx_OSPEEDR_HIGH;
+	GPIOBtn.PIN_DEF_REG.GPIO_PUPD       = GPIOx_PUPDR_PD;
+
+	RCC_peripheral_EnDis(GPIOBtn.pGPIO ,Enable);
+
+	GPIO_Init(&GPIOBtn , GPIOBtn.PIN_DEF_REG.GPIO_PIN_NUMBER);
+
+	IRQ_Config(EXTI_Line10_15_interrupt, Enable);
+
+	IRQ_Priority(EXTI_Line10_15_interrupt , NVIC_PR15 );
 
 	// To generate an interrupt:
 //	1- line should be configured and enabled (EXTI_IMR )
@@ -47,31 +56,27 @@ int main()
 //	3- enabling the mask register
 //	4- set the pending reg and reset
 
-	NVIC_Config_t gpio_NVIC;
-	gpio_NVIC.pNVIC 				= EXTI_REG;
-	gpio_NVIC.EXTI_Def.EXTI_IMR 	= EXTI_IMR_MASKED;
-	gpio_NVIC.EXTI_Def.EXTI_FTSR    = EXTI_FTSR_EN;
-	gpio_NVIC.EXTI_Def.EXTI_RTSR    = EXTI_RTSR_EN;
-	gpio_NVIC.EXTI_Def.EXTI_SWIER	= EXTI_SWIER_EN;
-//	gpio_NVIC.EXTI_Def.EXTI_PR		= EXTI_PR_EN;
-
-	IRQ_Config(gpio_NVIC , EXTI_LINE_13);
 
 	for(;;)
 	{
 
-		if(!(GPIO_ReadFromInputPin(GPIOC , GPIO_PIN_13)))
-		{
-			GPIO_ToggleOutput(GPIOA , GPIO_PIN_5);
-
-			software_delay();
-
-
-		}
+//		if(!(GPIO_ReadFromInputPin(GPIOC , GPIO_PIN_13)))
+//		{
+//			GPIO_ToggleOutput(GPIOA , GPIO_PIN_5);
+//
+//			software_delay();
+//
+//
+//		}
 
 	}
 }
 
+void EXTI15_10_IRQHandler()
+{
+	IRQ_Handling(GPIO_PIN_13);
+	GPIO_ToggleOutput(GPIOA , GPIO_PIN_5);
+}
 
 
 
