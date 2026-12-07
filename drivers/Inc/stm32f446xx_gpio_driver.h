@@ -98,6 +98,7 @@ typedef struct
 // Peripheral Clock Register Base Address
 #define RCC_BASE_REG		((RCC_REG_t*)(0x40023800U))
 
+
 // To Enable the Clock Peripherals
 #define	RCC_GPIOA_ENABLE()			(RCC_BASE_REG->RCC_AHB1ENR |= (1 << 0))
 #define RCC_GPIOA_DISABLE()			(RCC_BASE_REG->RCC_AHB1ENR &= ~(1 << 0))
@@ -136,7 +137,9 @@ typedef struct
 #define GPIOx_MODER_OUTPUT			1 // 01: General purpose output mode
 #define GPIOx_MODER_ALTFUNC			2 // 10: Alternate function mode
 #define GPIOx_MODER_ANALOG			3 // 11: Analog mode
-
+#define GPIOx_MODER_IT_RT			4 // : Rising trigger Interrupt
+#define GPIOx_MODER_IT_FT			5 // : Falling trigger Interrupt
+#define GPIOx_MODER_IT_RFT			6 //   Rising/Falling trigger Interrupt
 
 // GPIO Output Types
 #define GPIOx_OTYPER_PP				0 // 0: Output push-pull (reset state)
