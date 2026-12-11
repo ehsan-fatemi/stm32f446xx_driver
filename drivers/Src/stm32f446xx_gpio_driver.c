@@ -5,7 +5,7 @@
  *      Author: efatemi
  */
 
-#include "stm32f446xx_gpio_driver.h"
+#include "../drivers/Inc/stm32f446xx_gpio_driver.h"
 
 /*
  * Enabling/Disabling Peripheral Clock

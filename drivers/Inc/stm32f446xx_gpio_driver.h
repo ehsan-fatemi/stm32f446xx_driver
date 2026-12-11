@@ -163,8 +163,7 @@ typedef struct
 #define GPIOx_AFR_AF2					2 //0010: AF2
 #define GPIOx_AFR_AF3					3 //0011: AF3
 #define GPIOx_AFR_AF4					4 //0100: AF4
-
-//0101: AF5
+#define GPIOx_AFR_AF5					4 //0101: AF5
 //0110: AF6
 //0111: AF7
 //1000: AF8

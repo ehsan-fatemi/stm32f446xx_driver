@@ -8,7 +8,7 @@
 #ifndef INC_STM32F446XX_INTERRUPT_H_
 #define INC_STM32F446XX_INTERRUPT_H_
 #include <stdint.h>
-#include <stm32f446xx.h>
+#include "../drivers/Inc/stm32f446xx.h"
 
 
 #define __v			volatile

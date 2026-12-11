@@ -5,8 +5,8 @@
  *      Author: ehsan
  */
 #include <stdint.h>
-#include "stm32f446xx_interrupt.h"
-#include "stm32f446xx.h"
+#include "../drivers/Inc/stm32f446xx_interrupt.h"
+#include "../drivers/Inc/stm32f446xx.h"
 
 
 /*
