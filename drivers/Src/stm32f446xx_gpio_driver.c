@@ -5,7 +5,7 @@
  *      Author: efatemi
  */
 
-#include "../drivers/Inc/stm32f446xx_gpio_driver.h"
+#include "../Inc/stm32f446xx_gpio_driver.h"
 
 /*
  * Enabling/Disabling Peripheral Clock
@@ -88,6 +88,9 @@ void RCC_peripheral_EnDis(GPIO_REG_t * pGPIO, uint8_t EnDis)
  */
 void GPIO_Init(GPIO_HANLDLE_t *gpio_handler , uint8_t pin_number)
 {
+
+	RCC_peripheral_EnDis(gpio_handler->pGPIO , Enable);
+
 	uint32_t mask = 0;
 
 	if(gpio_handler->PIN_DEF_REG.GPIO_MODE <= GPIOx_MODER_ANALOG)
